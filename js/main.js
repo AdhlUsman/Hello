@@ -1,0 +1,76 @@
+(() => {
+  const opening = document.querySelector('#opening');
+  const openingButton = document.querySelector('#open-surprise');
+  const openingStatus = document.querySelector('#opening-status');
+  const birthdaySite = document.querySelector('#birthday-site');
+  const letterInteraction = document.querySelector('#letter-interaction');
+  const letterButton = document.querySelector('#open-letter');
+  const letterStatus = document.querySelector('#letter-status');
+  const replayButton = document.querySelector('#replay-surprise');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cakeReady = false;
+  let openingInProgress = false;
+
+  function showBirthdaySite() {
+    birthdaySite.hidden = false;
+    birthdaySite.inert = false;
+    birthdaySite.removeAttribute('aria-hidden');
+    requestAnimationFrame(() => {
+      birthdaySite.classList.add('is-visible');
+      window.BirthdayEffects.initReveal();
+      window.BirthdayCharacters.init();
+      if (!cakeReady) {
+        window.BirthdayCake.init();
+        cakeReady = true;
+      }
+    });
+  }
+
+  function openSurprise() {
+    if (openingInProgress) return;
+    openingInProgress = true;
+    openingButton.disabled = true;
+    opening.classList.add('is-opening');
+    openingStatus.textContent = 'Opening your birthday surprise...';
+
+    window.setTimeout(() => {
+      showBirthdaySite();
+      opening.hidden = true;
+      openingInProgress = false;
+    }, 3000);
+  }
+
+  function toggleLetter() {
+    const isOpen = !letterInteraction.classList.contains('is-open');
+    letterInteraction.classList.toggle('is-open', isOpen);
+    letterButton.setAttribute('aria-expanded', String(isOpen));
+    letterButton.firstChild.textContent = isOpen ? 'Close Letter ' : 'Open Letter ';
+    letterStatus.textContent = isOpen ? 'A little letter, opened just for you.' : 'A little note, folded with care.';
+  }
+
+  async function replaySurprise() {
+    window.BirthdayGallery.reset();
+    window.BirthdayCake.reset();
+    window.BirthdayCake.setActive(false);
+    window.BirthdayCharacters.reset();
+    letterInteraction.classList.remove('is-open');
+    letterButton.setAttribute('aria-expanded', 'false');
+    letterButton.firstChild.textContent = 'Open Letter ';
+    letterStatus.textContent = 'A little note, folded with care.';
+    birthdaySite.classList.remove('is-visible');
+    birthdaySite.inert = true;
+    birthdaySite.setAttribute('aria-hidden', 'true');
+    birthdaySite.hidden = true;
+    opening.hidden = false;
+    opening.classList.remove('is-opening', 'is-dismissed');
+    openingButton.disabled = false;
+    openingStatus.textContent = 'A little birthday world is waiting inside.';
+    openingInProgress = false;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  openingButton.addEventListener('click', openSurprise);
+  letterButton.addEventListener('click', toggleLetter);
+  replayButton.addEventListener('click', replaySurprise);
+  window.BirthdayGallery.init();
+})();
