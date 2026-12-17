@@ -12,6 +12,7 @@
   let openingInProgress = false;
 
   function showBirthdaySite() {
+    document.body.classList.remove('opening-lock');
     birthdaySite.hidden = false;
     birthdaySite.inert = false;
     birthdaySite.removeAttribute('aria-hidden');
@@ -32,6 +33,7 @@
     openingButton.disabled = true;
     opening.classList.add('is-opening');
     openingStatus.textContent = 'Opening your birthday surprise...';
+    document.body.classList.add('opening-lock');
 
     window.setTimeout(() => {
       showBirthdaySite();
@@ -46,6 +48,12 @@
     letterButton.setAttribute('aria-expanded', String(isOpen));
     letterButton.firstChild.textContent = isOpen ? 'Close Letter ' : 'Open Letter ';
     letterStatus.textContent = isOpen ? 'A little letter, opened just for you.' : 'A little note, folded with care.';
+
+    if (isOpen && window.matchMedia('(max-width: 600px)').matches) {
+      requestAnimationFrame(() => {
+        letterInteraction.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    }
   }
 
   async function replaySurprise() {
@@ -62,6 +70,7 @@
     birthdaySite.setAttribute('aria-hidden', 'true');
     birthdaySite.hidden = true;
     opening.hidden = false;
+    document.body.classList.add('opening-lock');
     opening.classList.remove('is-opening', 'is-dismissed');
     openingButton.disabled = false;
     openingStatus.textContent = 'A little birthday world is waiting inside.';
@@ -73,4 +82,5 @@
   letterButton.addEventListener('click', toggleLetter);
   replayButton.addEventListener('click', replaySurprise);
   window.BirthdayGallery.init();
+  document.body.classList.add('opening-lock');
 })();

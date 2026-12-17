@@ -96,7 +96,10 @@
   function open(index) {
     activeIndex = index;
     updateLightbox();
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      document.body.classList.add('dialog-lock');
+      dialog.showModal();
+    }
     document.querySelector('#lightbox-close').focus();
   }
 
@@ -118,6 +121,7 @@
 
   function close() {
     if (dialog.open) dialog.close();
+    document.body.classList.remove('dialog-lock');
   }
 
   function move(direction) {

@@ -17,6 +17,8 @@
   let wished = false;
   let sliced = false;
   let pointerX = null;
+  let animationFrame = 0;
+  let cakeInView = true;
 
   function material(color, roughness = 0.58, extra = {}) {
     return new THREE.MeshStandardMaterial({ color, roughness, ...extra });
@@ -234,21 +236,48 @@
     renderer.render(scene, camera);
   }
 
-  function handlePointerDown(event) {
-    pointerX = event.clientX;
-    canvas.setPointerCapture(event.pointerId);
+  function animateOptimized() {
+    if (!renderer || !scene || !camera) return;
+    if (!active || !cakeInView || document.hidden) {
+      animationFrame = 0;
+      return;
+    }
+    animationFrame = requestAnimationFrame(animateOptimized);
+    if (!reduceMotion && cake && pointerX === null) cake.rotation.y += 0.0014;
+    renderer.render(scene, camera);
   }
 
-  function handlePointerMove(event) {
-    if (pointerX === null || !cake) return;
-    const delta = event.clientX - pointerX;
-    cake.rotation.y += delta * 0.008;
-    pointerX = event.clientX;
+  function setActiveOptimized(isActive) {
+    active = isActive;
+    if (active && cakeInView && !document.hidden) {
+      if (!animationFrame) animateOptimized();
+      resize();
+    } else if (!active && animationFrame) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    }
   }
 
-  function handlePointerUp() {
-    pointerX = null;
-  }
+  const cakeObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        cakeInView = entries[0]?.isIntersecting ?? true;
+        if (cakeInView) setActiveOptimized(active);
+        else if (animationFrame) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        }
+      }, { rootMargin: '100px', threshold: 0.01 })
+    : null;
+
+  if (cakeObserver) cakeObserver.observe(stage);
+  document.addEventListener('visibilitychange', () => {
+    setActiveOptimized(active);
+  });
+
+  animate = animateOptimized;
+  setActive = setActiveOptimized;
+
+  window.BirthdayCake = { init, reset, setActive: setActiveOptimized };
 
   function makeWish() {
     if (wished) return;
@@ -316,9 +345,22 @@
   }
 
   function setActive(isActive) {
-    active = isActive;
-    if (active) resize();
+    setActiveOptimized(isActive);
   }
 
-  window.BirthdayCake = { init, reset, setActive };
+  function handlePointerDown(event) {
+    pointerX = event.clientX;
+    if (canvas.setPointerCapture) canvas.setPointerCapture(event.pointerId);
+  }
+
+  function handlePointerMove(event) {
+    if (pointerX === null || !cake) return;
+    const delta = event.clientX - pointerX;
+    cake.rotation.y += delta * 0.008;
+    pointerX = event.clientX;
+  }
+
+  function handlePointerUp() {
+    pointerX = null;
+  }
 })();
