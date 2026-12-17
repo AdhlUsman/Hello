@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff5f5">
+    <meta name="description" content="A birthday daydream made just for Ayshu, with memories, wishes and a little letter.">
+    <title>Happy Birthday, Ayshu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/birthday.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script defer src="js/effects.js"></script>
+    <script defer src="js/characters.js"></script>
+    <script defer src="js/cake.js"></script>
+    <script defer src="js/gallery.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#home">Skip to the birthday page</a>
+
+    <section class="opening-screen" id="opening" aria-labelledby="opening-title">
+      <div class="opening-screen__glow" aria-hidden="true"></div>
+      <div class="opening-screen__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="opening-screen__content">
+        <p class="eyebrow"><span></span> January 1 <span class="eyebrow__divider">/</span> for Ayshu <span></span></p>
+        <h1 id="opening-title" class="opening-screen__title">Someone has a little <span>surprise for you...</span></h1>
+        <p class="opening-screen__copy">A new year, a new candle to wish on, and a little world made just for you.</p>
+        <div class="opening-gift" aria-hidden="true">
+          <span class="opening-gift__orbit opening-gift__orbit--one"></span>
+          <span class="opening-gift__orbit opening-gift__orbit--two"></span>
+          <span class="opening-gift__spark opening-gift__spark--one">✦</span>
+          <span class="opening-gift__spark opening-gift__spark--two">✧</span>
+          <span class="opening-gift__spark opening-gift__spark--three">✧</span>
+          <div class="opening-gift__heart-trail" aria-hidden="true">
+            <i>♡</i><i>♡</i><i>♡</i>
+          </div>
+          <div class="surprise-envelope" id="opening-envelope">
+            <div class="surprise-envelope__back"></div>
+            <div class="surprise-envelope__note"><span>For Ayshu</span><span>With all my warmest wishes</span></div>
+            <div class="surprise-envelope__front"></div>
+            <div class="surprise-envelope__seal"><span aria-hidden="true">♡</span></div>
+          </div>
+          <div class="teddy teddy--opening" aria-hidden="true">
+            <span class="teddy__ear teddy__ear--left"></span><span class="teddy__ear teddy__ear--right"></span>
+            <span class="teddy__body"><i></i></span><span class="teddy__arm teddy__arm--left"></span><span class="teddy__arm teddy__arm--right"></span>
+            <span class="teddy__head"><i class="teddy__eye teddy__eye--left"></i><i class="teddy__eye teddy__eye--right"></i><i class="teddy__muzzle"><b></b></i><i class="teddy__cheek teddy__cheek--left"></i><i class="teddy__cheek teddy__cheek--right"></i></span>
+            <span class="teddy__bow"><i></i><b></b><i></i></span>
+          </div>
+        </div>
+        <button class="button button--primary opening-screen__button" id="open-surprise" type="button">
+          <span>Open Your Surprise</span><span class="button__heart" aria-hidden="true">♡</span>
+        </button>
+        <p class="opening-screen__note" id="opening-status" role="status" aria-live="polite">A little birthday world is waiting inside.</p>
+      </div>
+      <p class="opening-screen__footnote">A small beginning to a very lovely day <span aria-hidden="true">♡</span></p>
+    </section>
+
+    <main class="birthday-site" id="birthday-site" hidden inert aria-hidden="true">
+      <header class="site-header">
+        <a class="site-logo" href="#home" aria-label="Ayshu's birthday, back to top"><span aria-hidden="true">♡</span> for Ayshu</a>
+        <nav class="site-nav" aria-label="Birthday sections">
+          <a href="#memories">Memories</a><a href="#wishes">Make a wish</a><a href="#letter">A letter</a>
+        </nav>
+        <a class="site-header__date" href="#final-surprise">JAN <span>01</span></a>
+      </header>
+
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero__backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="hero__content reveal">
+          <p class="eyebrow"><span></span> A beautiful day to celebrate someone special <span></span></p>
+          <h1 id="hero-title">Happy Birthday,<br><span class="script-word">Ayshu!</span><span class="heart-mark" aria-hidden="true">♡</span></h1>
+          <p class="hero__support">January 1 — A beautiful day to celebrate someone special.</p>
+          <a class="button button--primary" href="#memories">Explore Your Surprise <span class="button__heart" aria-hidden="true">♡</span></a>
+          <p class="hero__signature">A new chapter begins with you.</p>
+        </div>
+        <div class="hero__art reveal" aria-label="A little teddy bear holding a heart">
+          <div class="hero__halo" aria-hidden="true"></div>
+          <span class="hero__spark hero__spark--one" aria-hidden="true">✦</span><span class="hero__spark hero__spark--two" aria-hidden="true">✧</span>
+          <span class="hero__flower hero__flower--one" aria-hidden="true">✿</span><span class="hero__flower hero__flower--two" aria-hidden="true">✿</span>
+          <div class="teddy teddy--hero" aria-hidden="true">
+            <span class="teddy__ear teddy__ear--left"></span><span class="teddy__ear teddy__ear--right"></span>
+            <span class="teddy__body"><i></i></span><span class="teddy__arm teddy__arm--left"></span><span class="teddy__arm teddy__arm--right"></span>
+            <span class="teddy__head"><i class="teddy__eye teddy__eye--left"></i><i class="teddy__eye teddy__eye--right"></i><i class="teddy__muzzle"><b></b></i><i class="teddy__cheek teddy__cheek--left"></i><i class="teddy__cheek teddy__cheek--right"></i></span>
+            <span class="teddy__bow teddy__bow--hero"><i></i><b></b><i></i></span><span class="teddy__heart" aria-hidden="true">♡</span>
+          </div>
+          <p class="hero__art-caption">a birthday hug, just for you</p>
+        </div>
+        <a class="scroll-cue" href="#memories" aria-label="Scroll to the memories"><span></span></a>
+      </section>
+
+      <section class="memory-section section" id="memories" aria-labelledby="memories-title">
+        <div class="section-heading reveal"><p class="eyebrow"><span></span> The days we keep <span></span></p><h2 id="memories-title">Our Little World<br><span class="script-word">of Memories</span><span class="heading-heart" aria-hidden="true">♡</span></h2><p>Every picture holds a memory, every memory holds a feeling.</p></div>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="wish-section section" id="wishes" aria-labelledby="wishes-title">
+        <div class="wish-section__inner">
+          <div class="section-heading reveal"><p class="eyebrow"><span></span> One quiet little wish <span></span></p><h2 id="wishes-title">Close your eyes,<br><span class="script-word">and make a wish</span></h2><p>Five little flames, one very big wish.</p></div>
+          <div class="cake-stage reveal"><canvas id="cake-canvas" aria-label="A three-dimensional pink birthday cake with five candles"></canvas><div class="cake-fallback" id="cake-fallback" aria-hidden="true"><div class="cake-fallback__candle-row"><i></i><i></i><i></i><i></i><i></i></div><div class="cake-fallback__top"></div><div class="cake-fallback__middle"></div><div class="cake-fallback__base"></div></div><span class="cake-stage__spark cake-stage__spark--one" aria-hidden="true">✦</span><span class="cake-stage__spark cake-stage__spark--two" aria-hidden="true">✧</span></div>
+          <p class="wish-message" id="wish-message" role="status" aria-live="polite">Make a wish, Ayshu. The stars are listening.</p>
+          <div class="wish-actions"><button class="button button--primary" id="make-wish" type="button">Make a Wish <span class="button__heart" aria-hidden="true">♡</span></button><button class="button button--quiet" id="cut-cake" type="button" hidden>Cut the Cake</button></div>
+        </div>
+      </section>
+
+      <section class="letter-section section" id="letter" aria-labelledby="letter-title">
+        <div class="section-heading reveal"><p class="eyebrow"><span></span> A few words, kept close <span></span></p><h2 id="letter-title">A Little <span class="script-word">Letter for You</span></h2></div>
+        <div class="letter-interaction reveal" id="letter-interaction">
+          <div class="letter-envelope" id="letter-envelope" aria-hidden="true"><div class="letter-envelope__back"></div><div class="letter-paper" id="letter-paper"><p>Dear Ayshu,</p><p>Today is a special day because it celebrates you. I hope this new year of your life brings you happiness, beautiful memories, success and countless reasons to smile.</p><p>Thank you for being someone who makes ordinary moments feel special. I hope you always remember how valuable and wonderful you are.</p><p>May your dreams come closer, your days become brighter, and your heart always find reasons to be happy.</p><p>Happy Birthday, Ayshu!</p><p>With warm wishes.</p></div><div class="letter-envelope__front"></div><div class="letter-envelope__flap"></div><span class="letter-envelope__seal" aria-hidden="true">♡</span></div>
+          <button class="button button--primary" id="open-letter" type="button" aria-expanded="false" aria-controls="letter-paper">Open Letter <span class="button__heart" aria-hidden="true">♡</span></button>
+          <p class="letter-status" id="letter-status" role="status" aria-live="polite">A little note, folded with care.</p>
+        </div>
+      </section>
+
+      <section class="finale" id="final-surprise" aria-labelledby="final-title">
+        <div class="finale__stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
+        <div class="finale__content reveal">
+          <p class="eyebrow"><span></span> Before the day is through <span></span></p>
+          <div class="teddy teddy--final" aria-hidden="true"><span class="teddy__ear teddy__ear--left"></span><span class="teddy__ear teddy__ear--right"></span><span class="teddy__body"><i></i></span><span class="teddy__arm teddy__arm--left"></span><span class="teddy__arm teddy__arm--right"></span><span class="teddy__head"><i class="teddy__eye teddy__eye--left"></i><i class="teddy__eye teddy__eye--right"></i><i class="teddy__muzzle"><b></b></i><i class="teddy__cheek teddy__cheek--left"></i><i class="teddy__cheek teddy__cheek--right"></i></span><span class="teddy__bow teddy__bow--hero"><i></i><b></b><i></i></span><span class="teddy__heart" aria-hidden="true">♡</span></div>
+          <h2 id="final-title">One More Time...<br><span class="script-word">Happy Birthday, Ayshu!</span><span class="heart-mark" aria-hidden="true">♡</span></h2>
+          <p>May this year wrap you in warmth, surprise you with joy, and remind you every single day how deeply you are loved and celebrated.</p>
+          <button class="button button--light" id="replay-surprise" type="button"><span class="replay-icon" aria-hidden="true">↺</span> Replay the Surprise</button>
+        </div>
+        <p class="finale__footnote">Made with warmth, for your January first.</p>
+      </section>
+
+      <footer class="site-footer"><span>For Ayshu</span><span>January 1 <i aria-hidden="true">♡</i></span></footer>
+    </main>
+
+    <dialog class="lightbox" id="photo-lightbox" aria-label="Photo viewer">
+      <div class="lightbox__panel"><button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="lightbox__nav lightbox__nav--previous" id="lightbox-previous" type="button" aria-label="Previous photo">‹</button><div class="lightbox__media" id="lightbox-media"><img id="lightbox-image" alt="" hidden><div class="lightbox__placeholder" id="lightbox-placeholder"><span aria-hidden="true">♡</span><p></p><small></small></div></div><button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photo">›</button><p class="lightbox__caption" id="lightbox-caption"></p></div>
+    </dialog>
+  </body>
+</html>
