@@ -160,6 +160,14 @@
     cake.add(sliceCream);
     slice.userData.cream = sliceCream;
     slice.userData.startPosition = slice.position.clone();
+
+    const plate = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.36, 2.5, 0.12, 80),
+      material('#FFF5E9', 0.32, { metalness: 0.08 }),
+    );
+    plate.position.y = 0.08;
+    plate.receiveShadow = true;
+    cake.add(plate);
   }
 
   function showFallback() {
@@ -206,6 +214,7 @@
       scene.add(ground);
       buildCake();
       resize();
+      stage.classList.add('is-ready');
       active = true;
       animate();
       canvas.addEventListener('pointerdown', handlePointerDown);
@@ -333,6 +342,9 @@
     smokePuffs.forEach((puff) => { puff.visible = false; puff.material.opacity = 0; });
     if (cake) cake.rotation.set(0, 0, 0);
     stage.classList.remove('cake-stage--cut');
+    stage.classList.remove('is-ready');
+    void stage.offsetWidth;
+    stage.classList.add('is-ready');
     if (slice) {
       slice.position.copy(slice.userData.startPosition);
       slice.rotation.set(0, 0, 0);
