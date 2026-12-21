@@ -4,21 +4,25 @@
       path: 'assets/images/photos/7.jpg',
       caption: 'A moment worth remembering',
       alt: 'Personal birthday photograph 7.jpg. Replace this alt text with a description of the photo.',
+      available: false,
     },
     {
       path: 'assets/images/photos/ayshu_(1).jpg',
       caption: 'Little memories, endless happiness.',
       alt: 'Personal birthday photograph ayshu_(1).jpg. Replace this alt text with a description of the photo.',
+      available: false,
     },
     {
       path: 'assets/images/photos/ayshu.jpg',
       caption: 'Some moments become special forever.',
       alt: 'Personal birthday photograph ayshu.jpg. Replace this alt text with a description of the photo.',
+      available: false,
     },
     {
       path: 'assets/images/photos/8.jpg',
       caption: 'A beautiful memory with you.',
       alt: 'Personal birthday photograph 8.jpg. Replace this alt text with a description of the photo.',
+      available: false,
     },
   ];
 
@@ -76,23 +80,6 @@
     return { image, empty };
   }
 
-  async function assetExists(path) {
-    if (window.location.protocol === 'file:') {
-      return new Promise((resolve) => {
-        const image = new Image();
-        image.onload = () => resolve(true);
-        image.onerror = () => resolve(false);
-        image.src = path;
-      });
-    }
-    try {
-      const response = await fetch(path, { method: 'HEAD', cache: 'no-store' });
-      return response.ok;
-    } catch {
-      return false;
-    }
-  }
-
   function open(index) {
     activeIndex = index;
     updateLightbox();
@@ -131,8 +118,8 @@
 
   function init() {
     const cardImages = photos.map(createCard);
-    photos.forEach(async (photo, index) => {
-      if (!(await assetExists(photo.path))) return;
+    photos.forEach((photo, index) => {
+      if (!photo.available) return;
       const image = new Image();
       image.onload = () => {
         imageAvailable[index] = true;

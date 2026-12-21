@@ -3,6 +3,7 @@
   const celebrationColors = ['#FFE1E8', '#F7A8B8', '#D96C86', '#FFF9F0', '#C9A769'];
 
   function initReveal() {
+    initAmbientEffects();
     const elements = document.querySelectorAll('.reveal');
     if (reducedMotion || !('IntersectionObserver' in window)) {
       elements.forEach((element) => element.classList.add('is-visible'));
@@ -37,5 +38,22 @@
     }
   }
 
-  window.BirthdayEffects = { initReveal, celebrate };
+  function initAmbientEffects() {
+    if (reducedMotion || document.querySelector('.ambient-effects')) return;
+    const layer = document.createElement('div');
+    layer.className = 'ambient-effects';
+    layer.setAttribute('aria-hidden', 'true');
+    const symbols = ['♡', '✦', '❀', '·'];
+    for (let i = 0; i < 10; i += 1) {
+      const particle = document.createElement('i');
+      particle.textContent = symbols[i % symbols.length];
+      particle.style.setProperty('--x', `${(i * 37 + 11) % 96}%`);
+      particle.style.setProperty('--delay', `${(i % 6) * 1.1}s`);
+      particle.style.setProperty('--duration', `${8 + (i % 4) * 2}s`);
+      layer.append(particle);
+    }
+    document.body.append(layer);
+  }
+
+  window.BirthdayEffects = { initReveal, celebrate, initAmbientEffects };
 })();

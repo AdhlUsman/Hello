@@ -216,7 +216,7 @@
       resize();
       stage.classList.add('is-ready');
       active = true;
-      animate();
+      setActiveOptimized(true);
       canvas.addEventListener('pointerdown', handlePointerDown);
       canvas.addEventListener('pointermove', handlePointerMove);
       canvas.addEventListener('pointerup', handlePointerUp);
@@ -282,9 +282,6 @@
   document.addEventListener('visibilitychange', () => {
     setActiveOptimized(active);
   });
-
-  animate = animateOptimized;
-  setActive = setActiveOptimized;
 
   window.BirthdayCake = { init, reset, setActive: setActiveOptimized };
 

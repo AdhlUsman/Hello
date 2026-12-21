@@ -1,6 +1,6 @@
 # Ayshu's Birthday Surprise
 
-A static, responsive birthday experience for January 1. The welcome transition, CSS teddy illustrations, Three.js cake, photo lightbox, letter, replay flow, and music controls are implemented without a build step. Google Fonts, GSAP, Three.js, and Canvas Confetti load from CDNs, so an internet connection is needed for those enhancements.
+A static, responsive birthday experience for January 1. The welcome transition, CSS teddy illustrations, Three.js cake, photo lightbox, letter, replay flow, and celebration effects are implemented without a build step. Google Fonts, GSAP, Three.js, and Canvas Confetti load from CDNs, so an internet connection is needed for those enhancements.
 
 ## Personal Photos
 
@@ -11,7 +11,7 @@ Add the four original photographs to `assets/images/photos/` using these exact n
 - `ayshu.jpg`
 - `8.jpg`
 
-The gallery only displays files that exist. Until then, it shows labeled placeholders and the lightbox remains navigable without showing broken images. Replace the captions, paths, and alt text in `js/gallery.js`; update each alt text after inspecting the corresponding original photograph.
+The gallery keeps four intentional placeholders until a real photograph is explicitly enabled. After adding an original photo, set that entry's `available` value to `true` in `js/gallery.js`. The other entries should remain `false`, preventing broken-image and 404 requests. Replace captions, paths, and alt text as needed; update each alt text after inspecting the corresponding photograph.
 
 Captions are listed in `js/gallery.js`:
 
@@ -22,11 +22,9 @@ Captions are listed in `js/gallery.js`:
 
 Images use `object-fit: contain` so their full original proportions remain visible.
 
-## Background Piano
+## Music
 
-Place the permitted recording at `music/background.mp3`. Playback starts only when the visitor opens the surprise, fades in over 2.5 seconds, and continues as the visitor scrolls. The player stays fixed in the page and includes play/pause and volume controls. Playback gently fades around the 75-second point before looping to the start.
-
-If the file is absent or cannot be played, the site continues normally and the player explains that `music/background.mp3` can be added later. No music recording is included in this project.
+The background music player has been removed. No audio file or music controls are required.
 
 ## Birthday Letter
 

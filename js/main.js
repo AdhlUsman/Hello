@@ -7,6 +7,8 @@
   const letterButton = document.querySelector('#open-letter');
   const letterStatus = document.querySelector('#letter-status');
   const replayButton = document.querySelector('#replay-surprise');
+  const backToTop = document.querySelector('#back-to-top');
+  const wishSurprise = document.querySelector('#wish-surprise');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cakeReady = false;
   let openingInProgress = false;
@@ -81,6 +83,9 @@
   openingButton.addEventListener('click', openSurprise);
   letterButton.addEventListener('click', toggleLetter);
   replayButton.addEventListener('click', replaySurprise);
+  wishSurprise.addEventListener('click', () => window.BirthdayEffects?.celebrate({ x: 0.5, y: 0.58 }));
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  window.addEventListener('scroll', () => backToTop.classList.toggle('is-visible', window.scrollY > 700), { passive: true });
   window.BirthdayGallery.init();
   document.body.classList.add('opening-lock');
 })();

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/birthday.css">
+    <link rel="stylesheet" href="css/refinements.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -113,7 +114,7 @@
           <div class="section-heading reveal"><p class="eyebrow"><span></span> One quiet little wish <span></span></p><h2 id="wishes-title">Close your eyes,<br><span class="script-word">and make a wish</span></h2><p>Five little flames, one very big wish.</p></div>
           <div class="cake-stage reveal"><canvas id="cake-canvas" aria-label="A three-dimensional pink birthday cake with five candles"></canvas><div class="cake-fallback" id="cake-fallback" aria-hidden="true"><div class="cake-fallback__candle-row"><i></i><i></i><i></i><i></i><i></i></div><div class="cake-fallback__top"></div><div class="cake-fallback__middle"></div><div class="cake-fallback__base"></div></div><span class="cake-stage__spark cake-stage__spark--one" aria-hidden="true">✦</span><span class="cake-stage__spark cake-stage__spark--two" aria-hidden="true">✧</span></div>
           <p class="wish-message" id="wish-message" role="status" aria-live="polite">Make a wish, Ayshu. The stars are listening.</p>
-          <div class="wish-actions"><button class="button button--primary" id="make-wish" type="button">Make a Wish <span class="button__heart" aria-hidden="true">♡</span></button><button class="button button--quiet" id="cut-cake" type="button" hidden>Cut the Cake</button></div>
+          <div class="wish-actions"><button class="button button--primary" id="make-wish" type="button">Make a Wish <span class="button__heart" aria-hidden="true">♡</span></button><button class="button button--quiet" id="cut-cake" type="button" hidden>Cut the Cake</button><button class="button button--quiet" id="wish-surprise" type="button">A Little Surprise <span class="button__heart" aria-hidden="true">✦</span></button></div>
         </div>
       </section>
 
@@ -140,6 +141,8 @@
 
       <footer class="site-footer"><span>For Ayshu</span><span>January 1 <i aria-hidden="true">♡</i></span></footer>
     </main>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
     <dialog class="lightbox" id="photo-lightbox" aria-label="Photo viewer">
       <div class="lightbox__panel"><button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="lightbox__nav lightbox__nav--previous" id="lightbox-previous" type="button" aria-label="Previous photo">‹</button><div class="lightbox__media" id="lightbox-media"><img id="lightbox-image" alt="" hidden><div class="lightbox__placeholder" id="lightbox-placeholder"><span aria-hidden="true">♡</span><p></p><small></small></div></div><button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photo">›</button><p class="lightbox__caption" id="lightbox-caption"></p></div>
