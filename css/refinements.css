@@ -94,6 +94,54 @@
 .letter-envelope,
 .letter-paper { will-change: transform, opacity; }
 
+.music-control {
+  position: fixed;
+  z-index: 46;
+  right: 20px;
+  bottom: 76px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-control__knob {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid var(--birthday-line);
+  border-radius: 50%;
+  color: #fff;
+  background: #d96c86;
+  box-shadow: 0 10px 24px rgb(89 59 70 / 16%);
+  cursor: pointer;
+  transition: transform .18s ease, background-color .18s ease;
+}
+
+.music-control__knob:hover { transform: translateY(-2px); background: #c95773; }
+.music-control__knob span { font-size: 20px; line-height: 1; }
+
+.music-control__panel {
+  display: flex;
+  width: 210px;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--birthday-line);
+  border-radius: 22px;
+  color: var(--birthday-text);
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 10px 24px rgb(89 59 70 / 14%);
+}
+
+.music-control__panel[hidden] { display: none; }
+.music-control__panel label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.music-control__panel input { width: 130px; accent-color: #d96c86; cursor: pointer; }
+.music-control__panel span { min-width: 38px; font-size: 12px; font-weight: 800; text-align: right; }
+.music-control__knob:focus-visible { outline: 3px solid #8f5064; outline-offset: 4px; }
+
 @media (max-width: 600px) {
   .back-to-top { right: 12px; bottom: 12px; width: 42px; height: 42px; }
   .wish-actions { align-items: stretch; }
@@ -109,6 +157,9 @@
   .cake-stage { width: 100%; height: 272px; }
   .cake-stage::after { bottom: 32px; }
   .memory-card:nth-child(even) { margin-top: 10px; }
+  .music-control { right: 12px; bottom: 66px; }
+  .music-control__knob { width: 42px; height: 42px; flex-basis: 42px; }
+  .music-control__panel { width: 190px; }
 }
 
 @media (max-width: 360px) {

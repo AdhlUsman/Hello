@@ -14,6 +14,10 @@
   let openingInProgress = false;
 
   const backgroundMusic = document.querySelector('#background-music');
+  const musicKnob = document.querySelector('#music-knob');
+  const musicPanel = document.querySelector('#music-volume-panel');
+  const musicVolume = document.querySelector('#music-volume');
+  const musicVolumeValue = document.querySelector('#music-volume-value');
 
   function showBirthdaySite() {
     document.body.classList.remove('opening-lock');
@@ -89,6 +93,25 @@
     openingInProgress = false;
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
+
+  musicKnob.addEventListener('click', () => {
+    const isOpen = !musicPanel.hidden;
+    musicPanel.hidden = isOpen;
+    musicKnob.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  musicVolume.addEventListener('input', () => {
+    const volume = Number(musicVolume.value) / 100;
+    if (backgroundMusic) backgroundMusic.volume = volume;
+    musicVolumeValue.textContent = `${musicVolume.value}%`;
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!document.querySelector('#music-control').contains(event.target)) {
+      musicPanel.hidden = true;
+      musicKnob.setAttribute('aria-expanded', 'false');
+    }
+  });
 
   openingButton.addEventListener('click', openSurprise);
   letterButton.addEventListener('click', toggleLetter);

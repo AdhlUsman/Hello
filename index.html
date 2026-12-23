@@ -143,6 +143,16 @@
     </main>
 
     <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+    <div class="music-control" id="music-control">
+      <div class="music-control__panel" id="music-volume-panel" hidden>
+        <label for="music-volume">Music volume</label>
+        <input id="music-volume" type="range" min="0" max="100" value="50" aria-label="Music volume">
+        <span id="music-volume-value" aria-live="polite">50%</span>
+      </div>
+      <button class="music-control__knob" id="music-knob" type="button" aria-label="Open music controls" aria-expanded="false" aria-controls="music-volume-panel" title="Music controls">
+        <span aria-hidden="true">♫</span>
+      </button>
+    </div>
 
     <dialog class="lightbox" id="photo-lightbox" aria-label="Photo viewer">
       <div class="lightbox__panel"><button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="lightbox__nav lightbox__nav--previous" id="lightbox-previous" type="button" aria-label="Previous photo">‹</button><div class="lightbox__media" id="lightbox-media"><img id="lightbox-image" alt="" hidden><div class="lightbox__placeholder" id="lightbox-placeholder"><span aria-hidden="true">♡</span><p></p><small></small></div></div><button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photo">›</button><p class="lightbox__caption" id="lightbox-caption"></p></div>
