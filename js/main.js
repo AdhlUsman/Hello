@@ -19,6 +19,8 @@
   const musicVolume = document.querySelector('#music-volume');
   const musicVolumeValue = document.querySelector('#music-volume-value');
 
+  if (backgroundMusic) backgroundMusic.volume = 0.25;
+
   function showBirthdaySite() {
     document.body.classList.remove('opening-lock');
     birthdaySite.hidden = false;
@@ -39,7 +41,7 @@
     if (openingInProgress) return;
 
     if (backgroundMusic) {
-      backgroundMusic.volume = 0.5;
+      backgroundMusic.volume = 0.25;
       backgroundMusic.play().catch((error) => {
         console.warn('Background music could not start:', error);
       });
