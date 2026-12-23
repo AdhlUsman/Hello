@@ -13,6 +13,8 @@
   let cakeReady = false;
   let openingInProgress = false;
 
+  const backgroundMusic = document.querySelector('#background-music');
+
   function showBirthdaySite() {
     document.body.classList.remove('opening-lock');
     birthdaySite.hidden = false;
@@ -31,6 +33,14 @@
 
   function openSurprise() {
     if (openingInProgress) return;
+
+    if (backgroundMusic) {
+      backgroundMusic.volume = 0.5;
+      backgroundMusic.play().catch((error) => {
+        console.warn('Background music could not start:', error);
+      });
+    }
+
     openingInProgress = true;
     openingButton.disabled = true;
     opening.classList.add('is-opening');
