@@ -9,7 +9,7 @@
   const replayButton = document.querySelector('#replay-surprise');
   const backToTop = document.querySelector('#back-to-top');
   const wishSurprise = document.querySelector('#wish-surprise');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cakeReady = false;
   let openingInProgress = false;
 
@@ -69,7 +69,7 @@
 
     if (isOpen && window.matchMedia('(max-width: 600px)').matches) {
       requestAnimationFrame(() => {
-        letterInteraction.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+        letterInteraction.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       });
     }
   }
@@ -93,7 +93,7 @@
     openingButton.disabled = false;
     openingStatus.textContent = 'A little birthday world is waiting inside.';
     openingInProgress = false;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 
   musicKnob.addEventListener('click', () => {
@@ -119,7 +119,7 @@
   letterButton.addEventListener('click', toggleLetter);
   replayButton.addEventListener('click', replaySurprise);
   wishSurprise.addEventListener('click', () => window.BirthdayEffects?.celebrate({ x: 0.5, y: 0.58 }));
-  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }));
   window.addEventListener('scroll', () => backToTop.classList.toggle('is-visible', window.scrollY > 700), { passive: true });
   window.BirthdayGallery.init();
   document.body.classList.add('opening-lock');

@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/birthday.css">
     <link rel="stylesheet" href="css/refinements.css">
+    <link rel="stylesheet" href="css/princesses.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -48,12 +49,6 @@
             <div class="surprise-envelope__front"></div>
             <div class="surprise-envelope__seal"><span aria-hidden="true">♡</span></div>
           </div>
-          <div class="teddy bunny bunny--opening" aria-hidden="true">
-            <span class="teddy__ear teddy__ear--left"></span><span class="teddy__ear teddy__ear--right"></span>
-            <span class="teddy__body"><i></i></span><span class="teddy__arm teddy__arm--left"></span><span class="teddy__arm teddy__arm--right"></span>
-            <span class="teddy__head"><i class="teddy__eye teddy__eye--left"></i><i class="teddy__eye teddy__eye--right"></i><i class="teddy__muzzle"><b></b></i><i class="teddy__cheek teddy__cheek--left"></i><i class="teddy__cheek teddy__cheek--right"></i></span>
-            <span class="teddy__bow"><i></i><b></b><i></i></span>
-          </div>
         </div>
         <button class="button button--primary opening-screen__button" id="open-surprise" type="button">
           <span>Open Your Surprise</span><span class="button__heart" aria-hidden="true">♡</span>
@@ -81,25 +76,30 @@
           <a class="button button--primary" href="#memories">Explore Your Surprise <span class="button__heart" aria-hidden="true">♡</span></a>
           <p class="hero__signature">A new chapter begins with you.</p>
         </div>
-        <div class="hero__art reveal" aria-label="A little teddy bear holding a heart">
+        <div class="hero__art reveal">
           <div class="hero__halo" aria-hidden="true"></div>
           <span class="hero__spark hero__spark--one" aria-hidden="true">✦</span><span class="hero__spark hero__spark--two" aria-hidden="true">✧</span>
           <span class="hero__flower hero__flower--one" aria-hidden="true">✿</span><span class="hero__flower hero__flower--two" aria-hidden="true">✿</span>
-          <div class="hugging-pair" aria-hidden="true">
-            <div class="teddy teddy--hero">
-              <span class="teddy__ear teddy__ear--left"></span><span class="teddy__ear teddy__ear--right"></span>
-              <span class="teddy__body"><i></i></span><span class="teddy__arm teddy__arm--left"></span><span class="teddy__arm teddy__arm--right"></span>
-              <span class="teddy__head"><i class="teddy__eye teddy__eye--left"></i><i class="teddy__eye teddy__eye--right"></i><i class="teddy__muzzle"><b></b></i><i class="teddy__cheek teddy__cheek--left"></i><i class="teddy__cheek teddy__cheek--right"></i></span>
-              <span class="teddy__bow teddy__bow--hero"><i></i><b></b><i></i></span><span class="teddy__heart">♡</span>
-            </div>
-            <div class="teddy teddy--friend">
-              <span class="teddy__ear teddy__ear--left"></span><span class="teddy__ear teddy__ear--right"></span>
-              <span class="teddy__body"><i></i></span><span class="teddy__arm teddy__arm--left"></span><span class="teddy__arm teddy__arm--right"></span>
-              <span class="teddy__head"><i class="teddy__eye teddy__eye--left"></i><i class="teddy__eye teddy__eye--right"></i><i class="teddy__muzzle"><b></b></i><i class="teddy__cheek teddy__cheek--left"></i><i class="teddy__cheek teddy__cheek--right"></i></span>
-              <span class="teddy__bow"><i></i><b></b><i></i></span><span class="teddy__heart">♡</span>
-            </div>
+          <div class="princess-stage" id="princess-stage" role="group" aria-label="Birthday wishes from Sofia and Rapunzel">
+            <div class="princess-stage__castle" aria-hidden="true"></div>
+            <span class="princess-butterfly princess-butterfly--one" aria-hidden="true"></span>
+            <span class="princess-butterfly princess-butterfly--two" aria-hidden="true"></span>
+            <p class="princess-stage__greeting">Happy Birthday, Princess Ayshu!</p>
+            <article class="princess-card princess-card--sofia" data-effect="sparkles">
+              <p class="princess-card__wish" id="sofia-wish">May your birthday sparkle with sweet surprises and bright smiles!</p>
+              <button class="princess-card__button" type="button" aria-label="Hear Sofia's special birthday wish" aria-describedby="sofia-wish" data-special-message="May kind friends, sweet treats, and joy find you today.">
+                <span class="princess-card__figure"><span class="princess-card__gesture"><img src="assets/characters/sofia-inspired.svg" alt="" decoding="async"></span></span>
+              </button>
+            </article>
+            <article class="princess-card princess-card--rapunzel" data-effect="flowers">
+              <p class="princess-card__wish" id="rapunzel-wish">May your wishes shine like lanterns in a starlit sky!</p>
+              <button class="princess-card__button" type="button" aria-label="Hear Rapunzel's special birthday wish" aria-describedby="rapunzel-wish" data-special-message="May every dream you love shine like a lantern in the night.">
+                <span class="princess-card__figure"><span class="princess-card__gesture"><img src="assets/characters/rapunzel-inspired.svg" alt="" decoding="async"></span></span>
+              </button>
+            </article>
+            <p class="princess-stage__status visually-hidden" id="princess-status" role="status" aria-live="polite">Two birthday wishes are waiting for you.</p>
           </div>
-          <p class="hero__art-caption">a birthday hug, just for you</p>
+          <p class="hero__art-caption">a little fairytale, just for you</p>
         </div>
         <a class="scroll-cue" href="#memories" aria-label="Scroll to the memories"><span></span></a>
       </section>
@@ -131,7 +131,6 @@
         <div class="finale__stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
         <div class="finale__content reveal">
           <p class="eyebrow"><span></span> Before the day is through <span></span></p>
-          <div class="teddy teddy--final" aria-hidden="true"><span class="teddy__ear teddy__ear--left"></span><span class="teddy__ear teddy__ear--right"></span><span class="teddy__body"><i></i></span><span class="teddy__arm teddy__arm--left"></span><span class="teddy__arm teddy__arm--right"></span><span class="teddy__head"><i class="teddy__eye teddy__eye--left"></i><i class="teddy__eye teddy__eye--right"></i><i class="teddy__muzzle"><b></b></i><i class="teddy__cheek teddy__cheek--left"></i><i class="teddy__cheek teddy__cheek--right"></i></span><span class="teddy__bow teddy__bow--hero"><i></i><b></b><i></i></span><span class="teddy__heart" aria-hidden="true">♡</span></div>
           <h2 id="final-title">One More Time...<br><span class="script-word">Happy Birthday, Ayshu!</span><span class="heart-mark" aria-hidden="true">♡</span></h2>
           <p>May this year wrap you in warmth, surprise you with joy, and remind you every single day how deeply you are loved and celebrated.</p>
           <button class="button button--light" id="replay-surprise" type="button"><span class="replay-icon" aria-hidden="true">↺</span> Replay the Surprise</button>

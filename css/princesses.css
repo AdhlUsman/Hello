@@ -1,0 +1,339 @@
+.hero__art {
+  display: flex;
+  min-height: 500px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__art-caption {
+  position: relative;
+  bottom: auto;
+  flex: 0 0 auto;
+  margin: 8px 0 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.princess-stage {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 520px);
+  height: 470px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+.princess-stage::before {
+  position: absolute;
+  z-index: -2;
+  right: 3%;
+  bottom: 10px;
+  left: 3%;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(255 255 255 / 90%), rgb(239 166 184 / 25%) 58%, transparent 72%);
+  content: '';
+}
+
+.princess-stage__castle {
+  position: absolute;
+  z-index: -1;
+  right: 13%;
+  bottom: 48px;
+  left: 13%;
+  height: 260px;
+  background: linear-gradient(180deg, rgb(211 181 212 / 42%), rgb(217 108 134 / 12%));
+  clip-path: polygon(0 100%, 0 58%, 12% 58%, 12% 35%, 21% 35%, 21% 58%, 34% 58%, 34% 22%, 41% 22%, 45% 0, 49% 22%, 56% 22%, 56% 58%, 69% 58%, 69% 38%, 78% 38%, 78% 58%, 89% 58%, 89% 31%, 97% 31%, 97% 58%, 100% 58%, 100% 100%);
+  opacity: .56;
+}
+
+.princess-butterfly {
+  position: absolute;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 44%, #bd8f61 44% 56%, transparent 56%);
+  animation: butterfly-drift 5.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.princess-butterfly::before,
+.princess-butterfly::after {
+  position: absolute;
+  top: 3px;
+  width: 9px;
+  height: 11px;
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 80% 35% 75% 30%;
+  background: linear-gradient(140deg, #f8d8e3, #d894b1);
+  content: '';
+}
+
+.princess-butterfly::before { left: 0; transform: rotate(20deg); }
+.princess-butterfly::after { right: 0; transform: scaleX(-1) rotate(20deg); }
+.princess-butterfly--one { top: 57%; left: 8%; }
+.princess-butterfly--two { top: 49%; right: 8%; animation-delay: -2.7s; transform: scale(.78); }
+
+.princess-stage__greeting {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: #a64e70;
+  font-family: 'Pacifico', cursive;
+  font-size: 23px;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 1px 0 #fff;
+}
+
+.hero__spark--one {
+  top: 20%;
+  left: 50%;
+  font-size: 20px;
+  transform: translateX(-50%);
+}
+
+.princess-card {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 8px;
+  width: 47%;
+}
+
+.princess-card--sofia { left: 0; }
+.princess-card--rapunzel { right: 0; }
+
+.princess-card__wish {
+  position: absolute;
+  z-index: 5;
+  top: 48px;
+  box-sizing: border-box;
+  width: 88%;
+  min-height: 72px;
+  margin: 0;
+  padding: 10px 11px;
+  border: 1px solid rgb(232 197 138 / 70%);
+  border-radius: 12px;
+  color: #654958;
+  background: rgb(255 252 249 / 94%);
+  box-shadow: 0 7px 19px rgb(89 59 70 / 11%);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.princess-card__wish::after {
+  position: absolute;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  border-right: 1px solid rgb(232 197 138 / 70%);
+  border-bottom: 1px solid rgb(232 197 138 / 70%);
+  background: #fffcf9;
+  content: '';
+  transform: rotate(45deg);
+}
+
+.princess-card--sofia .princess-card__wish { left: 0; }
+.princess-card--sofia .princess-card__wish::after { left: 26px; }
+.princess-card--rapunzel .princess-card__wish { right: 0; }
+.princess-card--rapunzel .princess-card__wish::after { right: 26px; }
+
+.princess-card__button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  width: 100%;
+  height: 345px;
+  place-items: end center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.princess-card__button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgb(89 59 70 / 14%));
+  transition: filter 180ms ease;
+}
+
+.princess-card__figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.princess-card__gesture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.princess-stage.is-visible .princess-card__figure {
+  animation: princess-breathe 4.8s ease-in-out 1s infinite;
+}
+
+.princess-card__button:hover img {
+  filter: drop-shadow(0 14px 15px rgb(166 78 112 / 24%));
+}
+
+.princess-card__button.is-celebrating .princess-card__gesture {
+  animation: princess-celebrate 850ms cubic-bezier(.2,.75,.2,1) both;
+}
+
+.princess-card__button:focus-visible {
+  outline: 3px solid #a64e70;
+  outline-offset: -3px;
+}
+
+.princess-stage.is-visible .princess-card--sofia {
+  animation: princess-arrive-left 850ms cubic-bezier(.2,.75,.2,1) both;
+}
+
+.princess-stage.is-visible .princess-card--rapunzel {
+  animation: princess-arrive-right 850ms cubic-bezier(.2,.75,.2,1) 130ms both;
+}
+
+.princess-stage.is-visible .princess-card__wish {
+  animation: princess-bubble-arrive 520ms cubic-bezier(.2,.75,.2,1) 420ms both;
+}
+
+.princess-effect {
+  position: absolute;
+  z-index: 8;
+  color: #d29d45;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: princess-effect-rise 1.35s ease-out both;
+}
+
+.princess-effect--flowers { color: #c77791; }
+
+.princess-effect--sparkles::before {
+  position: absolute;
+  top: -25px;
+  left: 24%;
+  width: 18px;
+  height: 15px;
+  border: 1px solid #fff3da;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 43%, #f5d894 43% 57%, transparent 57%),
+    linear-gradient(transparent 40%, #f5d894 40% 56%, transparent 56%),
+    linear-gradient(135deg, #ecabc0, #cd7590);
+  box-shadow: 0 2px 6px rgb(89 59 70 / 18%);
+  content: '';
+}
+
+.princess-effect--sparkles::after {
+  position: absolute;
+  top: -31px;
+  left: calc(24% + 4px);
+  width: 8px;
+  height: 6px;
+  border: 2px solid #d2a84e;
+  border-radius: 50%;
+  content: '';
+}
+
+@keyframes butterfly-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 7px -12px; }
+}
+
+@keyframes princess-arrive-left {
+  from { opacity: 0; transform: translateY(9px) scale(.99); }
+  to { opacity: 1; transform: translate(0); }
+}
+
+@keyframes princess-arrive-right {
+  from { opacity: 0; transform: translateY(9px) scale(.99); }
+  to { opacity: 1; transform: translate(0); }
+}
+
+@keyframes princess-bubble-arrive {
+  from { opacity: 0; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes princess-breathe {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2px; }
+}
+
+@keyframes princess-celebrate {
+  0%, 100% { translate: 0 0; }
+  38% { translate: 0 -5px; }
+  72% { translate: 0 -1px; }
+}
+
+@keyframes princess-effect-rise {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(.8); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -48px) scale(1.12); }
+}
+
+@media (max-width: 760px) {
+  .hero__art { min-height: 480px; }
+  .princess-stage { height: 450px; }
+  .princess-card__button { height: 330px; }
+}
+
+@media (max-width: 600px) {
+  .hero__art { min-height: 455px; }
+  .princess-stage { height: 420px; }
+  .princess-stage__greeting { top: 2px; font-size: 20px; line-height: 1.3; }
+  .princess-stage__castle { right: 7%; left: 7%; height: 225px; }
+  .princess-card__wish { top: 51px; width: 96%; min-height: 72px; padding: 8px 7px; font-size: 11px; line-height: 1.35; }
+  .princess-card__button { height: 285px; }
+}
+
+@media (max-width: 380px) {
+  .hero__art { min-height: 430px; }
+  .princess-stage { height: 420px; }
+  .princess-stage__greeting { font-size: 16px; }
+  .princess-card__wish { top: 48px; min-height: 72px; padding: 8px 6px; font-size: 11px; }
+  .princess-card__button { height: 245px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .princess-card__button img { transition: none; }
+  .princess-stage.is-visible .princess-card__figure { animation: none; }
+  .princess-butterfly,
+  .princess-stage.is-visible .princess-card__wish,
+  .princess-stage.is-visible .princess-card--sofia,
+  .princess-stage.is-visible .princess-card--rapunzel,
+  .princess-card__button.is-celebrating .princess-card__gesture,
+  .princess-effect { animation: none !important; }
+}

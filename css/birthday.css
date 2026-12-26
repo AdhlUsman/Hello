@@ -231,6 +231,7 @@ input:focus-visible {
   border-radius: 50%;
   background: radial-gradient(circle, rgb(255 255 255 / 54%) 0 34%, rgb(255 255 255 / 0%) 72%);
   transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .opening-screen__stars {
@@ -264,6 +265,7 @@ input:focus-visible {
   align-items: center;
   padding: 10px 0 28px;
   text-align: center;
+  pointer-events: none;
 }
 
 .opening-screen__content > .eyebrow {
@@ -302,6 +304,7 @@ input:focus-visible {
   height: 280px;
   margin: 0 auto 5px;
   perspective: 1100px;
+  pointer-events: none;
 }
 
 .opening-gift__orbit {
@@ -388,7 +391,7 @@ input:focus-visible {
   pointer-events: none;
 }
 
-.opening-screen__button { margin-top: 5px; }
+.opening-screen__button { margin-top: 5px; pointer-events: auto; }
 .opening-screen__button[disabled] { cursor: wait; }
 
 .opening-screen__note {
@@ -1242,6 +1245,7 @@ input:focus-visible {
   margin: 0 auto 24px;
   filter: drop-shadow(0 16px 18px rgb(112 70 83 / 14%));
   perspective: 1000px;
+  pointer-events: none;
 }
 
 .letter-envelope__back,
@@ -1280,6 +1284,7 @@ input:focus-visible {
 .letter-paper {
   position: absolute;
   z-index: 2;
+  pointer-events: auto;
   top: 10px;
   left: 50%;
   width: min(440px, 90vw);
