@@ -123,4 +123,96 @@
   window.addEventListener('scroll', () => backToTop.classList.toggle('is-visible', window.scrollY > 700), { passive: true });
   window.BirthdayGallery.init();
   document.body.classList.add('opening-lock');
+
+  function initBirthStoryLanguage() {
+    const switcher = document.querySelector('#birth-language-switcher');
+    const storyText = document.querySelector('#birth-story-text');
+    const textWrap = document.querySelector('.birth-story__text-wrap');
+    if (!switcher || !storyText || !textWrap) return;
+
+    const stories = {
+      manglish: '2013 January 1, Tuesday, ravile krithyam 7:00 manikku Kozhikode Aster MIMS Hospital-il, Musthafa-yudeyum Rasheeda-yudeyum jeevithathile ettavum manoharamaya nimishamaayi oru kunju mol janichu. Avalkku Ayisha Naznin ennu perittu, ellavarum snehathode Ayshu ennu vilichu. Avalude varavode avarude lokam santhoshavum snehavum kondu niranjnu. Aa divasam oru kunju molude jananam maathramalla, oru sundaramaaya kadhayude thudakkam koodiyaayirunnu. ❤️',
+      english: 'On Tuesday, 1st January 2013, at exactly 7:00 AM, a beautiful little girl was born at Aster MIMS Hospital, Kozhikode, to her loving parents, Musthafa and Rasheeda. They named her Ayisha Naznin, lovingly known as Ayshu. Her arrival filled their world with endless happiness, love, and countless dreams. That morning marked not just the birth of a little girl, but the beginning of a beautiful story called Ayisha Naznin. ❤️'
+    };
+
+    const options = [...switcher.querySelectorAll('.language-switcher__option')];
+    let activeLanguage = 'manglish';
+    let transitionTimer = 0;
+
+    try {
+      const savedLanguage = sessionStorage.getItem('ayshu-birth-story-language');
+      if (savedLanguage === 'english' || savedLanguage === 'manglish') activeLanguage = savedLanguage;
+    } catch (error) {}
+
+    function setLanguage(language, animate = true) {
+      if (language !== 'manglish' && language !== 'english') return;
+
+      switcher.dataset.selected = language;
+      options.forEach((option) => {
+        const isActive = option.dataset.language === language;
+        option.classList.toggle('is-active', isActive);
+        option.setAttribute('aria-checked', String(isActive));
+        option.tabIndex = isActive ? 0 : -1;
+      });
+
+      if (language === activeLanguage && storyText.textContent === stories[language]) return;
+      activeLanguage = language;
+      try { sessionStorage.setItem('ayshu-birth-story-language', language); } catch (error) {}
+
+      window.clearTimeout(transitionTimer);
+      if (!animate || prefersReducedMotion()) {
+        storyText.classList.remove('is-changing');
+        storyText.textContent = stories[language];
+        return;
+      }
+
+      storyText.classList.add('is-changing');
+      transitionTimer = window.setTimeout(() => {
+        storyText.textContent = stories[language];
+        requestAnimationFrame(() => storyText.classList.remove('is-changing'));
+      }, 230);
+    }
+
+    options.forEach((option) => {
+      option.addEventListener('click', () => setLanguage(option.dataset.language));
+      option.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const language = event.key === 'ArrowLeft' ? 'manglish' : 'english';
+        setLanguage(language);
+        switcher.querySelector(`[data-language="${language}"]`).focus();
+      });
+    });
+
+    [switcher, textWrap].forEach((gestureArea) => {
+      let startX = null;
+      let startY = null;
+
+      gestureArea.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        startX = event.clientX;
+        startY = event.clientY;
+      });
+
+      gestureArea.addEventListener('pointerup', (event) => {
+        if (startX === null || startY === null) return;
+        const deltaX = event.clientX - startX;
+        const deltaY = event.clientY - startY;
+        startX = null;
+        startY = null;
+        if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+        setLanguage(deltaX < 0 ? 'english' : 'manglish');
+      });
+
+      gestureArea.addEventListener('pointercancel', () => {
+        startX = null;
+        startY = null;
+      });
+    });
+
+    setLanguage(activeLanguage, false);
+  }
+
+  initBirthStoryLanguage();
+
 })();

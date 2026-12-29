@@ -3,26 +3,38 @@
     {
       path: 'assets/images/photos/7.jpg',
       caption: 'A moment worth remembering',
-      alt: 'Personal birthday photograph 7.jpg. Replace this alt text with a description of the photo.',
-      available: false,
+      alt: 'Ayshu posing in a pink hijab in warm evening light.',
+      available: true,
     },
     {
-      path: 'assets/images/photos/ayshu_(1).jpg',
+      path: 'assets/images/photos/8.jpg',
       caption: 'Little memories, endless happiness.',
-      alt: 'Personal birthday photograph ayshu_(1).jpg. Replace this alt text with a description of the photo.',
-      available: false,
+      alt: 'Ayshu smiling beside a car outdoors.',
+      available: true,
     },
     {
       path: 'assets/images/photos/ayshu.jpg',
       caption: 'Some moments become special forever.',
-      alt: 'Personal birthday photograph ayshu.jpg. Replace this alt text with a description of the photo.',
-      available: false,
+      alt: 'Ayshu wearing a brown dress and posing in a green garden.',
+      available: true,
     },
     {
-      path: 'assets/images/photos/8.jpg',
+      path: 'assets/images/photos/aysha.jpg',
       caption: 'A beautiful memory with you.',
-      alt: 'Personal birthday photograph 8.jpg. Replace this alt text with a description of the photo.',
-      available: false,
+      alt: 'Ayshu in a pink hijab adjusting her scarf outdoors.',
+      available: true,
+    },
+    {
+      path: 'assets/images/photos/6.jpg',
+      caption: 'A smile that lights up the day.',
+      alt: 'Ayshu in an orange dress and grey hijab outdoors.',
+      available: true,
+    },
+    {
+      path: 'assets/images/photos/..jpg',
+      caption: 'Another chapter filled with joy.',
+      alt: 'Ayshu posing in a brown traditional dress under green trees.',
+      available: true,
     },
   ];
 
@@ -99,8 +111,14 @@
     placeholder.hidden = false;
 
     if (imageAvailable[activeIndex]) {
+      lightboxImage.removeAttribute('width');
+      lightboxImage.removeAttribute('height');
+      lightboxImage.style.removeProperty('width');
+      lightboxImage.style.removeProperty('height');
+      lightboxImage.style.transform = 'none';
       lightboxImage.src = photo.path;
       lightboxImage.alt = photo.alt;
+      lightboxImage.decoding = 'async';
       lightboxImage.hidden = false;
       placeholder.hidden = true;
     }
@@ -143,8 +161,8 @@
     });
     document.addEventListener('keydown', (event) => {
       if (!dialog.open) return;
-      if (event.key === 'ArrowLeft') move(-1);
-      if (event.key === 'ArrowRight') move(1);
+      if (event.key === 'ArrowLeft') move(1);
+      if (event.key === 'ArrowRight') move(-1);
       if (event.key === 'Escape') close();
     });
   }

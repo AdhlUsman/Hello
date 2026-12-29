@@ -337,3 +337,8 @@
   .princess-card__button.is-celebrating .princess-card__gesture,
   .princess-effect { animation: none !important; }
 }
+
+/* Keep the character dialogue area free of decorative flowers */
+.hero__flower {
+  display: none;
+}

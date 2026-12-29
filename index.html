@@ -13,16 +13,19 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/birthday.css">
+    <link rel="stylesheet" href="css/birth-story.css">
+    <link rel="stylesheet" href="css/cake-fix.css">
     <link rel="stylesheet" href="css/refinements.css">
     <link rel="stylesheet" href="css/princesses.css">
+    <link rel="stylesheet" href="css/lightbox-fix.css?v=header6">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script defer src="js/effects.js"></script>
     <script defer src="js/characters.js"></script>
     <script defer src="js/cake.js"></script>
-    <script defer src="js/gallery.js"></script>
-    <script defer src="js/main.js?v=6ed00e1"></script>
+    <script defer src="js/gallery.js?v=photos6"></script>
+    <script defer src="js/main.js?v=8f1d2a"></script>
   </head>
   <body>
     <a class="skip-link" href="#home">Skip to the birthday page</a>
@@ -86,14 +89,14 @@
             <span class="princess-butterfly princess-butterfly--two" aria-hidden="true"></span>
             <p class="princess-stage__greeting">Happy Birthday, Princess Ayshu!</p>
             <article class="princess-card princess-card--sofia" data-effect="sparkles">
-              <p class="princess-card__wish" id="sofia-wish">May your birthday sparkle with sweet surprises and bright smiles!</p>
-              <button class="princess-card__button" type="button" aria-label="Hear Sofia's special birthday wish" aria-describedby="sofia-wish" data-special-message="May kind friends, sweet treats, and joy find you today.">
+              <p class="princess-card__wish" id="sofia-wish">Happy Birthday, dear Ayshu! May your day be filled with magical surprises, sweet happiness, and countless reasons to smile!</p>
+              <button class="princess-card__button" type="button" aria-label="Hear Sofia's special birthday wish" aria-describedby="sofia-wish" data-special-message="Happy Birthday, dear Ayshu! May your day be filled with magical surprises, sweet happiness, and countless reasons to smile!">
                 <span class="princess-card__figure"><span class="princess-card__gesture"><img src="assets/characters/sofia-inspired.svg" alt="" decoding="async"></span></span>
               </button>
             </article>
             <article class="princess-card princess-card--rapunzel" data-effect="flowers">
-              <p class="princess-card__wish" id="rapunzel-wish">May your wishes shine like lanterns in a starlit sky!</p>
-              <button class="princess-card__button" type="button" aria-label="Hear Rapunzel's special birthday wish" aria-describedby="rapunzel-wish" data-special-message="May every dream you love shine like a lantern in the night.">
+              <p class="princess-card__wish" id="rapunzel-wish">Dear Ayshu, may all your dreams come true, and may your life shine as beautifully as a thousand glowing lanterns. Keep sparkling, birthday princess!</p>
+              <button class="princess-card__button" type="button" aria-label="Hear Rapunzel's special birthday wish" aria-describedby="rapunzel-wish" data-special-message="Dear Ayshu, may all your dreams come true, and may your life shine as beautifully as a thousand glowing lanterns. Keep sparkling, birthday princess!">
                 <span class="princess-card__figure"><span class="princess-card__gesture"><img src="assets/characters/rapunzel-inspired.svg" alt="" decoding="async"></span></span>
               </button>
             </article>
@@ -105,6 +108,24 @@
       </section>
 
       <section class="memory-section section" id="memories" aria-labelledby="memories-title">
+        <div class="birth-story reveal">
+          <div class="section-heading birth-story__heading">
+            <p class="eyebrow"><span></span> The beginning of a beautiful story <span></span></p>
+            <h2 id="birth-story-title">The Day Ayshu's Story <span class="script-word">Began</span></h2>
+          </div>
+
+          <div class="language-switcher" id="birth-language-switcher" role="radiogroup" aria-label="Choose birth story language">
+            <span class="language-switcher__glow" aria-hidden="true"></span>
+            <span class="language-switcher__indicator" aria-hidden="true"></span>
+            <button class="language-switcher__option is-active" type="button" role="radio" aria-checked="true" data-language="manglish" tabindex="0">Manglish</button>
+            <button class="language-switcher__option" type="button" role="radio" aria-checked="false" data-language="english" tabindex="-1">English</button>
+          </div>
+
+          <div class="birth-story__text-wrap">
+            <p class="birth-story__text" id="birth-story-text" role="status" aria-live="polite">2013 January 1, Tuesday, ravile krithyam 7:00 manikku Kozhikode Aster MIMS Hospital-il, Musthafa-yudeyum Rasheeda-yudeyum jeevithathile ettavum manoharamaya nimishamaayi oru kunju mol janichu. Avalkku Ayisha Naznin ennu perittu, ellavarum snehathode Ayshu ennu vilichu. Avalude varavode avarude lokam santhoshavum snehavum kondu niranjnu. Aa divasam oru kunju molude jananam maathramalla, oru sundaramaaya kadhayude thudakkam koodiyaayirunnu. ❤️</p>
+          </div>
+        </div>
+
         <div class="section-heading reveal"><p class="eyebrow"><span></span> The days we keep <span></span></p><h2 id="memories-title">Our Little World<br><span class="script-word">of Memories</span><span class="heading-heart" aria-hidden="true">♡</span></h2><p>Every picture holds a memory, every memory holds a feeling.</p></div>
         <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
       </section>

@@ -1,0 +1,16 @@
+@keyframes cake-rise {
+  0% { opacity: 0; transform: translateY(22px) scale(.94); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#cake-canvas,
+.cake-fallback {
+  opacity: 0;
+}
+
+.cake-stage.is-ready #cake-canvas,
+.cake-stage.is-ready .cake-fallback {
+  opacity: 1;
+  animation: cake-rise 1.15s cubic-bezier(.2,.75,.2,1) both;
+}
