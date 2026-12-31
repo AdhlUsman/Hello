@@ -1692,3 +1692,85 @@ input:focus-visible {
   .memory-card__media,
   .memory-card__placeholder { min-height: 270px; }
 }
+
+@media (max-width: 760px) {
+  .section { padding: 64px 24px; }
+  .memory-section { scroll-margin-top: 82px; }
+  .hero { padding: 54px 24px 70px; }
+  .hero h1 { font-size: 52px; }
+  .hero__art { min-height: 380px; }
+  .section-heading h2 { font-size: 38px; }
+  .birth-story { margin-bottom: 36px; }
+  .birth-story__heading { margin-bottom: 16px; }
+  .birth-story__heading h2 { font-size: 36px; }
+  .birth-story__text-wrap { min-height: 0; padding: 22px 20px; }
+  .birth-story__text { font-size: 15px; line-height: 1.65; }
+  .memory-section > .section-heading { margin-bottom: 28px; }
+  .memory-section > .section-heading h2 { font-size: 38px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .memory-card { padding: 8px 8px 12px; }
+  .memory-card:nth-child(even) { margin-top: 12px; }
+  .memory-card__media,
+  .memory-card__placeholder { min-height: 0; }
+  .memory-card__caption { font-size: 13px; }
+}
+
+@media (max-width: 430px) {
+  .section { padding: 44px 18px; }
+  .memory-section { scroll-margin-top: 82px; }
+  .hero { padding-right: 18px; padding-left: 18px; }
+  .hero h1 { font-size: 44px; }
+  .hero__art { min-height: 330px; }
+  .section-heading h2 { font-size: 32px; }
+  .birth-story { margin-bottom: 28px; }
+  .birth-story__heading { margin-bottom: 12px; }
+  .birth-story__heading h2,
+  .memory-section > .section-heading h2 { font-size: 30px; }
+  .birth-story__text-wrap { padding: 18px 14px; }
+  .birth-story__text { font-size: 14px; line-height: 1.58; }
+  .language-switcher { margin-bottom: 18px; }
+  .memory-section > .section-heading { margin-bottom: 22px; }
+  .gallery-grid { gap: 12px; }
+  .memory-card { padding: 6px 6px 10px; }
+  .memory-card:nth-child(even) { margin-top: 8px; }
+  .memory-card__caption { font-size: 12px; line-height: 1.4; }
+}
+
+@media (max-width: 360px) {
+  .section { padding-right: 14px; padding-left: 14px; }
+  .birth-story__heading h2,
+  .memory-section > .section-heading h2 { font-size: 28px; }
+  .gallery-grid { gap: 10px; }
+}
+
+.birth-story__gallery-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border: 1px solid var(--birthday-line);
+  border-radius: 22px;
+  color: var(--birthday-deep);
+  background: rgb(255 255 255 / 76%);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.birth-story__gallery-link:hover {
+  border-color: var(--birthday-rose);
+  background: #fff;
+}
+
+.birth-story__gallery-link:focus-visible {
+  outline: 3px solid rgb(217 108 134 / 48%);
+  outline-offset: 3px;
+}
+
+#memories { scroll-margin-top: 82px; }
+
+#memories-title { scroll-margin-top: 96px; }
