@@ -131,8 +131,8 @@
     if (!switcher || !storyText || !textWrap) return;
 
     const stories = {
-      manglish: '2013 January 1, Tuesday, ravile krithyam 7:00 manikku Kozhikode Aster MIMS Hospital-il, Musthafa-yudeyum Rasheeda-yudeyum jeevithathile ettavum manoharamaya nimishamaayi oru kunju mol janichu. Avalkku Ayisha Naznin ennu perittu, ellavarum snehathode Ayshu ennu vilichu. Avalude varavode avarude lokam santhoshavum snehavum kondu niranjnu. Aa divasam oru kunju molude jananam maathramalla, oru sundaramaaya kadhayude thudakkam koodiyaayirunnu. ❤️',
-      english: 'On Tuesday, 1st January 2013, at exactly 7:00 AM, a beautiful little girl was born at Aster MIMS Hospital, Kozhikode, to her loving parents, Musthafa and Rasheeda. They named her Ayisha Naznin, lovingly known as Ayshu. Her arrival filled their world with endless happiness, love, and countless dreams. That morning marked not just the birth of a little girl, but the beginning of a beautiful story called Ayisha Naznin. ❤️'
+      manglish: '2013 January 1, Tuesday, ravile krithyam 7:00 manikku Kozhikode Aster MIMS Hospital-il, Musthafa-yudeyum Rasheeda-yudeyum jeevithathile ettavum manoharamaya nimishamaayi oru kunju mol janichu. Avalkku Aysha Naznin ennu perittu, ellavarum snehathode Ayshu ennu vilichu. Avalude varavode avarude lokam santhoshavum snehavum kondu niranjnu. Aa divasam oru kunju molude jananam maathramalla, oru sundaramaaya kadhayude thudakkam koodiyaayirunnu. ❤️',
+      english: 'On Tuesday, 1st January 2013, at exactly 7:00 AM, a beautiful little girl was born at Aster MIMS Hospital, Kozhikode, to her loving parents, Musthafa and Rasheeda. They named her Aysha Naznin, lovingly known as Ayshu. Her arrival filled their world with endless happiness, love, and countless dreams. That morning marked not just the birth of a little girl, but the beginning of a beautiful story called Aysha Naznin. ❤️'
     };
 
     const options = [...switcher.querySelectorAll('.language-switcher__option')];
